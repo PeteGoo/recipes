@@ -10,6 +10,8 @@ tags:
 - soup
 - vietnamese
 - instant-pot
+image: ./attachments/845f6429c3342f13.jpg
+image_alt: Bowl of Vietnamese chicken pho with rice noodles, shredded chicken and herbs
 timestamp: '2026-12-27T08:54:33'
 ---
 
