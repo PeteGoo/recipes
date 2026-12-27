@@ -9,6 +9,8 @@ tags:
 - chilli
 - quinoa
 - beans
+image: ./attachments/d725298b94a6f9b3.webp
+image_alt: Bowl of chilli pork with quinoa and beans over rice, topped with coriander
 timestamp: '2026-12-27T04:07:14'
 ---
 
