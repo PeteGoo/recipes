@@ -8,7 +8,7 @@ tags:
 timestamp: '2026-12-27T05:00:00'
 ---
 
-A made-up recipe that checks the site sync. Version one. Serves 1, about 5 minutes.
+A made-up recipe that checks the site sync. Version two. Serves 1, about 5 minutes.
 
 ## Ingredients
 
