@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { excerpt, getRecipes, servingsLabel, tagLabel, tagUrl, visibleTags, type Recipe } from '../lib/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return recipes.map((recipe) => ({ params: { slug: recipe.id }, props: { recipe } }));
+}
+
+interface Props {
+  recipe: Recipe;
+}
+const { recipe } = Astro.props;
+const { title, image, image_alt, servings, prep_time, cook_time, source, timestamp } = recipe.data;
+const { Content } = await render(recipe);
+const tags = visibleTags(recipe);
+const sourceHost = source ? new URL(source).hostname.replace(/^www\./, '') : undefined;
+const facts = [
+  servingsLabel(servings),
+  prep_time && `Prep ${prep_time}`,
+  cook_time && `Cook ${cook_time}`,
+].filter(Boolean);
+---
+
+<Base title={title} description={excerpt(recipe)}>
+  <article class="recipe" data-slug={recipe.id} data-pagefind-body>
+    <header class:list={['recipe-head', { 'has-photo': image }]}>
+      {
+        image && (
+          <Image
+            src={image}
+            alt={image_alt ?? ''}
+            widths={[480, 800, 1200, 1600]}
+            sizes="(min-width: 64rem) 60rem, 100vw"
+            class="hero"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+      <h1 class="recipe-title" data-pagefind-meta="title">{title}</h1>
+      {facts.length > 0 && <p class="facts">{facts.map((f) => <span>{f}</span>)}</p>}
+      {
+        source && (
+          <p class="source">
+            Adapted from <a href={source} rel="noopener noreferrer">{sourceHost}</a>
+          </p>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <ul class="tags" data-pagefind-ignore>
+            {tags.map((t) => (
+              <li>
+                <a href={tagUrl(t)} class="tag">{tagLabel(t)}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {tags.map((t) => <span hidden data-pagefind-filter="tag">{t}</span>)}
+      <span hidden data-pagefind-meta={`time:${timestamp.getTime()}`}></span>
+    </header>
+
+    <div class="tools" data-pagefind-ignore>
+      <button type="button" class="tool" id="wake" hidden aria-pressed="false">
+        <span class="tool-off">Keep screen on</span><span class="tool-on">Screen stays on</span>
+      </button>
+      <button type="button" class="tool" id="reset" hidden>Clear ticks</button>
+    </div>
+
+    <div class="recipe-body">
+      <Content />
+    </div>
+  </article>
+  <script>
+    import { initRecipe } from '../scripts/recipe';
+    initRecipe();
+  </script>
+</Base>

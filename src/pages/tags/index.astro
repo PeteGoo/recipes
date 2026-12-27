@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getRecipes, tagCounts, tagLabel, tagUrl } from '../../lib/recipes';
+
+const tags = tagCounts(await getRecipes()).sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<Base title="All tags">
+  <h1 class="page-title">All tags</h1>
+  <ul class="tag-index">
+    {
+      tags.map(([t, n]) => (
+        <li>
+          <a href={tagUrl(t)}>{tagLabel(t)}</a> <span class="n">{n}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

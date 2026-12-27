@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import { getRecipes, tagCounts, tagLabel, visibleTags, type Recipe } from '../../lib/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return tagCounts(recipes).map(([tag]) => ({
+    params: { tag },
+    props: { tag, recipes: recipes.filter((r) => visibleTags(r).includes(tag)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  recipes: Recipe[];
+}
+const { tag, recipes } = Astro.props;
+const label = tagLabel(tag);
+---
+
+<Base title={label}>
+  <h1 class="page-title tag-title">{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
+  <p class="count">{recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}</p>
+  <p class="count"><a href="/tags/">All tags</a></p>
+  <ul class="cards">
+    {recipes.map((r) => <RecipeCard recipe={r} />)}
+  </ul>
+</Base>

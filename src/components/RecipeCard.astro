@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { excerpt, servingsLabel, tagLabel, visibleTags, type Recipe } from '../lib/recipes';
+
+interface Props {
+  recipe: Recipe;
+}
+const { recipe } = Astro.props;
+const { title, image, image_alt, servings, timestamp } = recipe.data;
+const tags = visibleTags(recipe);
+---
+
+<li
+  class:list={['card', { 'has-photo': image }]}
+  data-slug={recipe.id}
+  data-title={title.toLowerCase()}
+  data-time={timestamp.getTime()}
+  data-tags={tags.join(' ')}
+>
+  <a href={`/${recipe.id}/`} class="card-link">
+    {
+      image && (
+        <Image
+          src={image}
+          alt={image_alt ?? ''}
+          widths={[360, 720]}
+          sizes="(min-width: 52rem) 22rem, 100vw"
+          class="card-photo"
+          loading="lazy"
+        />
+      )
+    }
+    <span class="card-text">
+      <span class="card-title">{title}</span>
+      <span class="card-intro">{excerpt(recipe)}</span>
+      <span class="card-meta">
+        {servingsLabel(servings) && <span>{servingsLabel(servings)}</span>}
+        {tags.slice(0, 4).map((t) => <span class="tag">{tagLabel(t)}</span>)}
+      </span>
+    </span>
+  </a>
+</li>
