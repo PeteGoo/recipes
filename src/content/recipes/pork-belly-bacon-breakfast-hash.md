@@ -11,6 +11,8 @@ tags:
 - cheese
 - leftovers
 - quick
+image: ./attachments/cd851c3640c38d50.webp
+image_alt: Bowl of crispy potato and pork belly bacon hash with red onion and melted cheese
 timestamp: '2026-12-28T20:32:50'
 ---
 
