@@ -11,10 +11,12 @@ tags:
 - cheese
 - leftovers
 - quick
-image: ./attachments/cd851c3640c38d50.webp
+image: ./attachments/cd0801c14445ba68.webp
 image_alt: Bowl of crispy potato and pork belly bacon hash with red onion and melted cheese
 timestamp: '2026-12-28T20:32:50'
 ---
+
+![Bowl of crispy potato and pork belly bacon hash with red onion and melted cheese](./attachments/cd851c3640c38d50.webp)
 
 Leftover roast potatoes crisped in pork belly bacon fat with red onion and smoked paprika, tossed in HP sauce and finished with melted cheese. Serves 2, about 35 minutes.
 
