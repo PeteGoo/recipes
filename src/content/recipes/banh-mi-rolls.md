@@ -7,6 +7,8 @@ tags:
 - bread
 - baking
 - vietnamese
+image: ./attachments/b8fdfc84c4354259.webp
+image_alt: Four golden bánh mì rolls cooling on a wire rack
 timestamp: '2026-12-28T03:09:40'
 ---
 
