@@ -8,6 +8,15 @@ tags:
 - baking
 - american
 - oven
+nutrition:
+  energy_kj: 4640
+  protein_g: 31
+  carbs_g: 74
+  sugars_g: 8
+  fat_g: 76
+  saturated_fat_g: 23
+  fibre_g: 6
+  sodium_mg: 2135
 timestamp: '2026-09-20T08:33:06'
 ---
 

@@ -10,6 +10,15 @@ tags:
 - mexican
 - braise
 - slow-cook
+nutrition:
+  energy_kj: 2635
+  protein_g: 25
+  carbs_g: 65
+  sugars_g: 21
+  fat_g: 29
+  saturated_fat_g: 9
+  fibre_g: 11
+  sodium_mg: 1750
 timestamp: '2026-08-29T06:02:21'
 ---
 

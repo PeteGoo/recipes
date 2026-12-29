@@ -9,6 +9,15 @@ tags:
 - bbq
 - quick
 - kid-friendly
+nutrition:
+  energy_kj: 2725
+  protein_g: 38
+  carbs_g: 36
+  sugars_g: 6
+  fat_g: 38
+  saturated_fat_g: 16
+  fibre_g: 2
+  sodium_mg: 1385
 timestamp: '2026-12-27T02:42:23'
 ---
 

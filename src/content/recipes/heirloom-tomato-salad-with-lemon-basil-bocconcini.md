@@ -10,6 +10,15 @@ tags:
 - tomato
 - vegetarian
 - no-cook
+nutrition:
+  energy_kj: 1380
+  protein_g: 12
+  carbs_g: 10
+  sugars_g: 6
+  fat_g: 28
+  saturated_fat_g: 9
+  fibre_g: 3
+  sodium_mg: 415
 timestamp: '2026-12-27T02:42:23'
 ---
 

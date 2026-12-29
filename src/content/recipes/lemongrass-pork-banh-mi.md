@@ -9,6 +9,15 @@ tags:
 - vietnamese
 - pork
 - sandwich
+nutrition:
+  energy_kj: 3795
+  protein_g: 43
+  carbs_g: 79
+  sugars_g: 16
+  fat_g: 44
+  saturated_fat_g: 12
+  fibre_g: 6
+  sodium_mg: 1960
 timestamp: '2026-12-28T03:09:20'
 ---
 

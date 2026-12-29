@@ -10,6 +10,15 @@ tags:
 - gozney
 - charcoal
 - indian
+nutrition:
+  energy_kj: 1345
+  protein_g: 9
+  carbs_g: 46
+  sugars_g: 3
+  fat_g: 11
+  saturated_fat_g: 5
+  fibre_g: 2
+  sodium_mg: 540
 timestamp: '2026-12-27T02:42:23'
 ---
 

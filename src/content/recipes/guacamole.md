@@ -9,6 +9,15 @@ tags:
 - avocado
 - no-cook
 - vegetarian
+nutrition:
+  energy_kj: 815
+  protein_g: 3
+  carbs_g: 5
+  sugars_g: 2
+  fat_g: 17
+  saturated_fat_g: 4
+  fibre_g: 8
+  sodium_mg: 445
 timestamp: '2026-09-13T05:09:52'
 ---
 

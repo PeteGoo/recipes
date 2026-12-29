@@ -10,6 +10,15 @@ tags:
 - lunch
 - vegetarian
 - quick
+nutrition:
+  energy_kj: 2970
+  protein_g: 26
+  carbs_g: 55
+  sugars_g: 7
+  fat_g: 42
+  saturated_fat_g: 22
+  fibre_g: 6
+  sodium_mg: 1600
 timestamp: '2026-12-27T02:42:23'
 ---
 

@@ -12,6 +12,15 @@ tags:
 - oven
 - vegetarian
 - christmas
+nutrition:
+  energy_kj: 1530
+  protein_g: 11
+  carbs_g: 50
+  sugars_g: 21
+  fat_g: 17
+  saturated_fat_g: 5
+  fibre_g: 11
+  sodium_mg: 380
 timestamp: '2026-12-27T02:42:23'
 ---
 

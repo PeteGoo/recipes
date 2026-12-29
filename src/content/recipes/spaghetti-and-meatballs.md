@@ -10,6 +10,15 @@ tags:
 - meatballs
 - italian
 - kid-friendly
+nutrition:
+  energy_kj: 4380
+  protein_g: 62
+  carbs_g: 108
+  sugars_g: 15
+  fat_g: 39
+  saturated_fat_g: 14
+  fibre_g: 7
+  sodium_mg: 990
 timestamp: '2026-08-16T03:57:25'
 ---
 

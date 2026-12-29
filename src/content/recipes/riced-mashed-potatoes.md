@@ -7,6 +7,15 @@ tags:
 - side
 - potato
 - vegetarian
+nutrition:
+  energy_kj: 1830
+  protein_g: 7
+  carbs_g: 42
+  sugars_g: 4
+  fat_g: 26
+  saturated_fat_g: 16
+  fibre_g: 4
+  sodium_mg: 795
 timestamp: '2026-12-27T02:42:23'
 ---
 

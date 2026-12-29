@@ -11,6 +11,15 @@ tags:
 - beans
 image: ./attachments/d725298b94a6f9b3.webp
 image_alt: Bowl of chilli pork with quinoa and beans over rice, topped with coriander
+nutrition:
+  energy_kj: 2310
+  protein_g: 43
+  carbs_g: 62
+  sugars_g: 11
+  fat_g: 11
+  saturated_fat_g: 3
+  fibre_g: 14
+  sodium_mg: 1280
 timestamp: '2026-12-27T04:07:14'
 ---
 

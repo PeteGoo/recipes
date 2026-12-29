@@ -10,6 +10,15 @@ tags:
 - gozney
 - charcoal
 - middle-eastern
+nutrition:
+  energy_kj: 1060
+  protein_g: 8
+  carbs_g: 45
+  sugars_g: 1
+  fat_g: 4
+  saturated_fat_g: 1
+  fibre_g: 2
+  sodium_mg: 495
 timestamp: '2026-12-27T02:42:23'
 ---
 

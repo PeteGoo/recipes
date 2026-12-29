@@ -6,6 +6,15 @@ tags:
 - recipe
 - beef
 - sandwich
+nutrition:
+  energy_kj: 2850
+  protein_g: 49
+  carbs_g: 52
+  sugars_g: 5
+  fat_g: 29
+  saturated_fat_g: 12
+  fibre_g: 4
+  sodium_mg: 1170
 timestamp: '2026-08-16T03:54:10'
 ---
 

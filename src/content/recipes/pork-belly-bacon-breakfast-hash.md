@@ -13,6 +13,15 @@ tags:
 - quick
 image: ./attachments/cd0801c14445ba68.webp
 image_alt: Bowl of crispy potato and pork belly bacon hash with red onion and melted cheese
+nutrition:
+  energy_kj: 3500
+  protein_g: 28
+  carbs_g: 62
+  sugars_g: 8
+  fat_g: 51
+  saturated_fat_g: 19
+  fibre_g: 6
+  sodium_mg: 2005
 timestamp: '2026-12-28T20:32:50'
 ---
 

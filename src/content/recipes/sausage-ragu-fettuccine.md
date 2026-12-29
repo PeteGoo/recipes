@@ -8,6 +8,15 @@ tags:
 - pork
 - sausage
 - italian
+nutrition:
+  energy_kj: 3510
+  protein_g: 39
+  carbs_g: 72
+  sugars_g: 13
+  fat_g: 44
+  saturated_fat_g: 17
+  fibre_g: 6
+  sodium_mg: 1865
 timestamp: '2026-08-16T03:56:10'
 ---
 

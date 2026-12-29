@@ -12,6 +12,15 @@ tags:
 - instant-pot
 image: ./attachments/845f6429c3342f13.jpg
 image_alt: Bowl of Vietnamese chicken pho with rice noodles, shredded chicken and herbs
+nutrition:
+  energy_kj: 1515
+  protein_g: 27
+  carbs_g: 43
+  sugars_g: 4
+  fat_g: 9
+  saturated_fat_g: 3
+  fibre_g: 1
+  sodium_mg: 1285
 timestamp: '2026-12-27T08:54:33'
 ---
 

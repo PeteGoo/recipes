@@ -9,6 +9,15 @@ tags:
 - yoghurt
 - no-cook
 - vegetarian
+nutrition:
+  energy_kj: 195
+  protein_g: 3
+  carbs_g: 1
+  sugars_g: 1
+  fat_g: 5
+  saturated_fat_g: 2
+  fibre_g: 0
+  sodium_mg: 85
 timestamp: '2026-12-27T02:42:23'
 ---
 

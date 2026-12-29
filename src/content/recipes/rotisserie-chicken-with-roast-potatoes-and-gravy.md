@@ -10,6 +10,15 @@ tags:
 - roast
 - potato
 - gravy
+nutrition:
+  energy_kj: 3925
+  protein_g: 61
+  carbs_g: 71
+  sugars_g: 21
+  fat_g: 40
+  saturated_fat_g: 10
+  fibre_g: 13
+  sodium_mg: 2080
 timestamp: '2026-12-27T02:42:23'
 ---
 

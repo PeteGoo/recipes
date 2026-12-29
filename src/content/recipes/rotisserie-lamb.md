@@ -9,6 +9,15 @@ tags:
 - rotisserie
 - roast
 - christmas
+nutrition:
+  energy_kj: 2535
+  protein_g: 64
+  carbs_g: 1
+  sugars_g: 0
+  fat_g: 37
+  saturated_fat_g: 15
+  fibre_g: 0
+  sodium_mg: 925
 timestamp: '2026-12-27T02:42:23'
 ---
 

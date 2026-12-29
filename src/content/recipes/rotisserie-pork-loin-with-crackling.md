@@ -10,6 +10,15 @@ tags:
 - roast
 - crackling
 - gravy
+nutrition:
+  energy_kj: 2980
+  protein_g: 62
+  carbs_g: 4
+  sugars_g: 2
+  fat_g: 49
+  saturated_fat_g: 17
+  fibre_g: 0
+  sodium_mg: 1200
 timestamp: '2026-12-27T02:42:23'
 ---
 

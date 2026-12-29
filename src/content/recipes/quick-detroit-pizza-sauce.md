@@ -9,6 +9,15 @@ tags:
 - tomato
 - italian
 - vegetarian
+nutrition:
+  energy_kj: 225
+  protein_g: 1
+  carbs_g: 4
+  sugars_g: 4
+  fat_g: 4
+  saturated_fat_g: 1
+  fibre_g: 1
+  sodium_mg: 335
 timestamp: '2026-12-27T02:42:23'
 ---
 

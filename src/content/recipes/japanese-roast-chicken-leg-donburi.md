@@ -8,6 +8,15 @@ tags:
 - rice
 - japanese
 - oven
+nutrition:
+  energy_kj: 4105
+  protein_g: 50
+  carbs_g: 79
+  sugars_g: 18
+  fat_g: 48
+  saturated_fat_g: 11
+  fibre_g: 6
+  sodium_mg: 1365
 timestamp: '2026-08-21T21:38:03'
 ---
 

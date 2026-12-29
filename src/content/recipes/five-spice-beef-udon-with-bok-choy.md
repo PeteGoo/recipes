@@ -9,6 +9,15 @@ tags:
 - soup
 - asian
 - instant-pot
+nutrition:
+  energy_kj: 3455
+  protein_g: 60
+  carbs_g: 82
+  sugars_g: 5
+  fat_g: 28
+  saturated_fat_g: 10
+  fibre_g: 5
+  sodium_mg: 2805
 timestamp: '2026-08-16T03:58:58'
 ---
 

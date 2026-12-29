@@ -10,6 +10,15 @@ tags:
 - onion
 - no-cook
 - vegetarian
+nutrition:
+  energy_kj: 40
+  protein_g: 0
+  carbs_g: 2
+  sugars_g: 2
+  fat_g: 0
+  saturated_fat_g: 0
+  fibre_g: 0
+  sodium_mg: 40
 timestamp: '2026-12-27T02:42:23'
 ---
 

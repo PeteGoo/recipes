@@ -9,6 +9,15 @@ tags:
 - stir-fry
 - asian
 - quick
+nutrition:
+  energy_kj: 2175
+  protein_g: 39
+  carbs_g: 52
+  sugars_g: 14
+  fat_g: 19
+  saturated_fat_g: 4
+  fibre_g: 3
+  sodium_mg: 1850
 timestamp: '2026-12-27T02:42:23'
 ---
 

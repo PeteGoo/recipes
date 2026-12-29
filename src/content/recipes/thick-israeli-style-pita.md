@@ -10,6 +10,15 @@ tags:
 - gozney
 - middle-eastern
 - israeli
+nutrition:
+  energy_kj: 1175
+  protein_g: 9
+  carbs_g: 51
+  sugars_g: 2
+  fat_g: 4
+  saturated_fat_g: 1
+  fibre_g: 2
+  sodium_mg: 545
 timestamp: '2026-12-27T21:43:43'
 ---
 

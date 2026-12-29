@@ -9,6 +9,15 @@ tags:
 - mexican
 - quick
 - cast-iron
+nutrition:
+  energy_kj: 2760
+  protein_g: 35
+  carbs_g: 48
+  sugars_g: 5
+  fat_g: 36
+  saturated_fat_g: 10
+  fibre_g: 8
+  sodium_mg: 1210
 timestamp: '2026-12-27T02:42:23'
 ---
 

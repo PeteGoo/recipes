@@ -9,6 +9,15 @@ tags:
 - vietnamese
 image: ./attachments/b8fdfc84c4354259.webp
 image_alt: Four golden bánh mì rolls cooling on a wire rack
+nutrition:
+  energy_kj: 1400
+  protein_g: 11
+  carbs_g: 61
+  sugars_g: 3
+  fat_g: 5
+  saturated_fat_g: 1
+  fibre_g: 3
+  sodium_mg: 590
 timestamp: '2026-12-28T03:09:40'
 ---
 
