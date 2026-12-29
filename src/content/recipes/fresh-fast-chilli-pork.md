@@ -27,7 +27,7 @@ Lean pork mince simmered with a fresh chilli, onion and garlic purée, then bulk
 - ¼ tsp salt
 - 1¾ cups chicken stock
 - 1 cup quinoa
-- 400g can hot chilli beans in sauce
+- 2 × 400g cans hot chilli beans in sauce
 - ⅓ cup chopped coriander
 - Squeeze of lime juice
 
@@ -41,5 +41,6 @@ Lean pork mince simmered with a fresh chilli, onion and garlic purée, then bulk
 
 ## Notes
 
+- We use two cans of chilli beans; the original uses one.
 - Marked "Diabetes friendly" in the original.
 - Source: photographed from a printed recipe page (publication not shown).
