@@ -3,7 +3,7 @@ import { markQuantities } from './quantities.mjs';
 // Shapes a rendered recipe for cooking from:
 // - wraps the text before the first h2 in <div class="intro">, and each h2 and
 //   what follows in <section class="part part-<name>">, so the page can lay
-//   Ingredients beside Method on wide screens;
+//   Ingredients beside Method on wide screens (the two share a div.cook);
 // - treats a paragraph that is only bold text, inside Ingredients, as a group
 //   heading (the same as ### in the beef sandwich recipe);
 // - gives each ingredient a checkbox. It works without JavaScript; a script
@@ -71,9 +71,19 @@ export default function rehypeRecipe() {
     if (intro.some((n) => n.type !== 'text' || n.value.trim())) {
       out.push(el('div', { className: ['intro'] }, intro));
     }
-    for (const p of parts) {
+    const sections = parts.map((p) => {
       const body = p.name === 'ingredients' ? shapeIngredients(p.children) : p.children;
-      out.push(el('section', { className: ['part', `part-${p.name}`], dataPart: p.name }, [p.heading, ...body]));
+      return el('section', { className: ['part', `part-${p.name}`], dataPart: p.name }, [p.heading, ...body]);
+    });
+    // Ingredients followed by Method share a wrapper, so on wide screens the
+    // ingredients can stay in view beside the method and stop where it ends.
+    for (let i = 0; i < sections.length; i++) {
+      if (parts[i].name === 'ingredients' && parts[i + 1]?.name === 'method') {
+        out.push(el('div', { className: ['cook'] }, [sections[i], sections[i + 1]]));
+        i++;
+      } else {
+        out.push(sections[i]);
+      }
     }
     tree.children = out;
   };

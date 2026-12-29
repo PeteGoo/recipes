@@ -770,25 +770,25 @@ input.tick:checked + label {
 }
 
 @media (min-width: 48rem) {
-  .recipe-body {
+  .cook {
     display: grid;
     grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
     align-items: start;
+    border-bottom: var(--rule);
   }
-  .recipe-body > * {
-    grid-column: 1 / -1;
+  .cook > .part {
+    border-bottom: 0;
   }
-  .recipe-body > .part-ingredients {
-    grid-column: 1;
+  .cook > .part-ingredients {
     position: sticky;
     top: 0;
     max-height: 100vh;
     overflow-y: auto;
+    background: var(--paper);
     border-right: var(--rule);
-    border-bottom: 0;
   }
-  .recipe-body > .part-ingredients + .part-method {
-    grid-column: 2;
+  .cook > .part-method {
+    align-self: stretch;
     border-left: var(--rule);
     margin-left: -3px;
   }
@@ -958,10 +958,10 @@ input.tick:checked + label {
   .recipe-title {
     font-size: 3rem;
   }
-  .recipe-body {
+  .cook {
     display: block !important;
   }
-  .recipe-body > .part-ingredients {
+  .cook > .part-ingredients {
     position: static;
     max-height: none;
   }
