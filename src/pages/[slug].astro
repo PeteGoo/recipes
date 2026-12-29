@@ -23,11 +23,23 @@ interface Props {
   recipe: Recipe;
 }
 const { recipe } = Astro.props;
-const { title, image, image_alt, servings, prep_time, cook_time, source, timestamp } = recipe.data;
+const { title, image, image_alt, servings, prep_time, cook_time, source, timestamp, nutrition } = recipe.data;
 const { Content } = await render(recipe);
 const tags = visibleTags(recipe);
 const sourceHost = source ? new URL(source).hostname.replace(/^www\./, '') : undefined;
 const base = servingsBase(servings);
+const nutritionRows: [string, string, boolean?][] = nutrition
+  ? [
+      ['Energy', `${nutrition.energy_kj.toLocaleString('en-NZ')} kJ (${Math.round(nutrition.energy_kj / 4.184)} kcal)`],
+      ['Protein', `${nutrition.protein_g}g`],
+      ['Carbohydrate', `${nutrition.carbs_g}g`],
+      ['of which sugars', `${nutrition.sugars_g}g`, true],
+      ['Fat', `${nutrition.fat_g}g`],
+      ['of which saturated', `${nutrition.saturated_fat_g}g`, true],
+      ['Fibre', `${nutrition.fibre_g}g`],
+      ['Sodium', `${nutrition.sodium_mg.toLocaleString('en-NZ')}mg`],
+    ]
+  : [];
 const times = [prep_time && ['Prep', prep_time], cook_time && ['Cook', cook_time]].filter(Boolean) as [string, string][];
 ---
 
@@ -125,6 +137,27 @@ const times = [prep_time && ['Prep', prep_time], cook_time && ['Cook', cook_time
     <div class="recipe-body">
       <Content />
     </div>
+
+    {
+      nutrition && (
+        <section class="nutrition" aria-labelledby="nutrition-title" data-pagefind-ignore>
+          <h2 id="nutrition-title">Nutrition</h2>
+          <p class="nutrition-note">
+            Per serving{base ? ` (${base} servings)` : ''}, estimated from the ingredients. Treat it as a guide.
+          </p>
+          <table>
+            <tbody>
+              {nutritionRows.map(([label, value, sub]) => (
+                <tr class:list={{ sub }}>
+                  <th scope="row">{label}</th>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
   </article>
   <script>
     import { initRecipe } from '../scripts/recipe';
