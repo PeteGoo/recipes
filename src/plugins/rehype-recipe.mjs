@@ -1,3 +1,5 @@
+import { markQuantities } from './quantities.mjs';
+
 // Shapes a rendered recipe for cooking from:
 // - wraps the text before the first h2 in <div class="intro">, and each h2 and
 //   what follows in <section class="part part-<name>">, so the page can lay
@@ -5,7 +7,9 @@
 // - treats a paragraph that is only bold text, inside Ingredients, as a group
 //   heading (the same as ### in the beef sandwich recipe);
 // - gives each ingredient a checkbox. It works without JavaScript; a script
-//   remembers ticks per recipe.
+//   remembers ticks per recipe;
+// - marks the amounts in each ingredient so a script can scale them to a
+//   different number of servings (see quantities.mjs).
 
 const textOf = (node) =>
   node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join('');
@@ -41,7 +45,7 @@ function shapeIngredients(children) {
         );
         li.children = [
           el('input', { type: 'checkbox', id, className: ['tick'], dataKey: textOf(li).trim() }, []),
-          el('label', { htmlFor: id }, content),
+          el('label', { htmlFor: id }, markQuantities(content)),
         ];
         return li;
       });

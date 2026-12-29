@@ -1,6 +1,8 @@
-// Ingredient ticks (remembered per recipe on this device) and a keep-screen-on
-// button. Both degrade quietly: ticks still work without storage, and the
-// button only appears where the Wake Lock API exists.
+// Ingredient ticks (remembered per recipe on this device), a servings stepper
+// that rescales ingredient amounts, and a keep-screen-on button. All degrade
+// quietly: without JavaScript the page shows the recipe as written, ticks
+// still work without storage, and the screen button only appears where the
+// Wake Lock API exists.
 
 function storage(): Storage | null {
   try {
@@ -85,9 +87,99 @@ function initWakeLock() {
   });
 }
 
+const GLYPHS: Record<string, string> = { '0.25': '¼', '0.5': '½', '0.75': '¾' };
+
+/**
+ * Writes a scaled amount the way a recipe would: grams and millilitres to a
+ * sensible round number, kilograms and litres to two decimal places, spoons
+ * and cups to the nearest quarter, and counts (garlic cloves, lemons) to the
+ * nearest half, or whole number from 3 up.
+ */
+export function formatAmount(v: number, unit: string): string {
+  if (unit === 'g' || unit === 'ml' || unit === 'mL') {
+    if (v >= 100) return String(Math.round(v / 5) * 5);
+    if (v >= 10) return String(Math.round(v));
+    return String(Math.max(0.5, Math.round(v * 2) / 2));
+  }
+  if (unit === 'kg' || unit === 'l' || unit === 'L') {
+    return String(Math.max(0.05, Math.round(v * 20) / 20));
+  }
+  const step = unit ? (v >= 4 ? 0.5 : 0.25) : v >= 3 ? 1 : 0.5;
+  const r = Math.max(step, Math.round(v / step) * step);
+  const whole = Math.floor(r);
+  const glyph = GLYPHS[String(r - whole)] ?? '';
+  return `${whole || ''}${glyph}`;
+}
+
+function initServings(slug: string) {
+  const box = document.querySelector<HTMLElement>('.serves[data-base]');
+  const out = document.getElementById('serves');
+  const fewer = document.getElementById('fewer') as HTMLButtonElement | null;
+  const more = document.getElementById('more') as HTMLButtonElement | null;
+  const word = document.getElementById('serves-word');
+  const back = document.getElementById('serves-reset') as HTMLButtonElement | null;
+  const base = Number(box?.dataset.base);
+  if (!box || !out || !fewer || !more || !word || !back || !(base > 0)) return;
+
+  const amounts = [...document.querySelectorAll<HTMLElement>('.part-ingredients .q')].map((el) => ({
+    el,
+    text: el.textContent ?? '',
+    values: (el.dataset.q ?? '').split('|').map(Number),
+    unit: el.dataset.unit ?? '',
+  }));
+  const heading = document.querySelector('.part-ingredients h2');
+  const note = document.createElement('p');
+  note.className = 'scale-note';
+  note.hidden = true;
+  heading?.after(note);
+
+  const store = storage();
+  const key = `serves:${slug}`;
+  let n = Number(store?.getItem(key)) || base;
+
+  const show = () => {
+    out.textContent = String(n);
+    word.textContent = n === 1 ? 'serving' : 'servings';
+    fewer.disabled = n <= 1;
+    more.disabled = n >= 99;
+    back.hidden = n === base;
+    const factor = n / base;
+    for (const a of amounts) {
+      a.el.textContent =
+        factor === 1 ? a.text : a.values.map((v) => formatAmount(v * factor, a.unit)).join('–');
+      a.el.classList.toggle('scaled', factor !== 1);
+    }
+    note.hidden = factor === 1;
+    note.textContent = `Amounts scaled for ${n}. The method still describes the original ${base}.`;
+    try {
+      if (n === base) store?.removeItem(key);
+      else store?.setItem(key, String(n));
+    } catch {
+      /* storage blocked: the scaling still works for this visit */
+    }
+  };
+
+  fewer.hidden = more.hidden = false;
+  fewer.addEventListener('click', () => {
+    n = Math.max(1, n - 1);
+    show();
+  });
+  more.addEventListener('click', () => {
+    n = Math.min(99, n + 1);
+    show();
+  });
+  back.addEventListener('click', () => {
+    n = base;
+    show();
+    more.focus();
+  });
+  show();
+}
+
 export function initRecipe() {
   const slug = document.querySelector<HTMLElement>('.recipe')?.dataset.slug;
   if (!slug) return;
   initTicks(slug);
+  initServings(slug);
   initWakeLock();
 }

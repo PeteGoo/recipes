@@ -19,8 +19,8 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     {description && <meta name="description" content={description} />}
     {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16211b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -31,7 +31,7 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <a class="wordmark" href="/">{SITE_TITLE}</a>
-      <slot name="masthead" />
+      <a class="masthead-link" href="/tags/">All tags</a>
     </header>
     <main id="main">
       <slot />

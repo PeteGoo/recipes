@@ -2,7 +2,17 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { excerpt, getRecipes, servingsLabel, tagLabel, tagUrl, visibleTags, type Recipe } from '../lib/recipes';
+import {
+  excerpt,
+  getRecipes,
+  servingsBase,
+  servingsLabel,
+  swatch,
+  tagLabel,
+  tagUrl,
+  visibleTags,
+  type Recipe,
+} from '../lib/recipes';
 
 export async function getStaticPaths() {
   const recipes = await getRecipes();
@@ -17,52 +27,93 @@ const { title, image, image_alt, servings, prep_time, cook_time, source, timesta
 const { Content } = await render(recipe);
 const tags = visibleTags(recipe);
 const sourceHost = source ? new URL(source).hostname.replace(/^www\./, '') : undefined;
-const facts = [
-  servingsLabel(servings),
-  prep_time && `Prep ${prep_time}`,
-  cook_time && `Cook ${cook_time}`,
-].filter(Boolean);
+const base = servingsBase(servings);
+const times = [prep_time && ['Prep', prep_time], cook_time && ['Cook', cook_time]].filter(Boolean) as [string, string][];
 ---
 
 <Base title={title} description={excerpt(recipe)}>
-  <article class="recipe" data-slug={recipe.id} data-pagefind-body>
-    <header class:list={['recipe-head', { 'has-photo': image }]}>
+  <article
+    class:list={['recipe', `swatch-${swatch(recipe)}`, { 'has-photo': image }]}
+    data-slug={recipe.id}
+    data-pagefind-body
+  >
+    <div class="recipe-top">
+      <header class="recipe-head">
+        <h1 class:list={['recipe-title', { long: title.length > 24 }]} data-pagefind-meta="title">{title}</h1>
+        {
+          (servings || times.length > 0) && (
+            <div class="facts" data-pagefind-ignore>
+              {base ? (
+                <div class="fact serves" data-base={base}>
+                  <div class="serves-row">
+                    <button type="button" class="step" id="fewer" aria-label="Fewer servings" hidden>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+                    </button>
+                    <output class="fact-n" id="serves" aria-live="polite">{base}</output>
+                    <button type="button" class="step" id="more" aria-label="More servings" hidden>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+                    </button>
+                  </div>
+                  <span class="fact-label">
+                    <span id="serves-word">{base === 1 ? 'serving' : 'servings'}</span>
+                    <button type="button" class="reset-serves" id="serves-reset" hidden>Back to {base}</button>
+                  </span>
+                </div>
+              ) : (
+                servings && (
+                  <div class="fact">
+                    <span class="fact-text">{servingsLabel(servings)}</span>
+                  </div>
+                )
+              )}
+              {
+                times.map(([label, value]) => (
+                  <div class="fact">
+                    <span class="fact-text">{value}</span>
+                    <span class="fact-label">{label}</span>
+                  </div>
+                ))
+              }
+            </div>
+          )
+        }
+        {
+          source && (
+            <p class="source">
+              Adapted from <a href={source} rel="noopener noreferrer">{sourceHost}</a>
+            </p>
+          )
+        }
+        {
+          tags.length > 0 && (
+            <ul class="tags" data-pagefind-ignore>
+              {tags.map((t) => (
+                <li>
+                  <a href={tagUrl(t)} class="tag">{tagLabel(t)}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {tags.map((t) => <span hidden data-pagefind-filter="tag">{t}</span>)}
+        <span hidden data-pagefind-meta={`time:${timestamp.getTime()}`}></span>
+      </header>
       {
         image && (
-          <Image
-            src={image}
-            alt={image_alt ?? ''}
-            widths={[480, 800, 1200, 1600]}
-            sizes="(min-width: 64rem) 60rem, 100vw"
-            class="hero"
-            loading="eager"
-            fetchpriority="high"
-          />
+          <div class="hero-wrap">
+            <Image
+              src={image}
+              alt={image_alt ?? ''}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 56rem) 42vw, 100vw"
+              class="hero"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
         )
       }
-      <h1 class="recipe-title" data-pagefind-meta="title">{title}</h1>
-      {facts.length > 0 && <p class="facts">{facts.map((f) => <span>{f}</span>)}</p>}
-      {
-        source && (
-          <p class="source">
-            Adapted from <a href={source} rel="noopener noreferrer">{sourceHost}</a>
-          </p>
-        )
-      }
-      {
-        tags.length > 0 && (
-          <ul class="tags" data-pagefind-ignore>
-            {tags.map((t) => (
-              <li>
-                <a href={tagUrl(t)} class="tag">{tagLabel(t)}</a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      {tags.map((t) => <span hidden data-pagefind-filter="tag">{t}</span>)}
-      <span hidden data-pagefind-meta={`time:${timestamp.getTime()}`}></span>
-    </header>
+    </div>
 
     <div class="tools" data-pagefind-ignore>
       <button type="button" class="tool" id="wake" hidden aria-pressed="false">

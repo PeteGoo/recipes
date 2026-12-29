@@ -20,9 +20,12 @@ const label = tagLabel(tag);
 ---
 
 <Base title={label}>
-  <h1 class="page-title tag-title">{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
-  <p class="count">{recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}</p>
-  <p class="count"><a href="/tags/">All tags</a></p>
+  <div class="page-head">
+    <h1 class="page-title tag-title">{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
+    <p class="head-meta">
+      {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}. <a href="/tags/">See all tags</a>
+    </p>
+  </div>
   <ul class="cards">
     {recipes.map((r) => <RecipeCard recipe={r} />)}
   </ul>

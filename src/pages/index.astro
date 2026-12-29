@@ -1,35 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import RecipeCard from '../components/RecipeCard.astro';
-import { getRecipes, tagCounts, tagLabel, tagUrl } from '../lib/recipes';
+import { getRecipes, tagCounts, tagLabel, tagSwatch, tagUrl } from '../lib/recipes';
 
 const recipes = await getRecipes();
 const tags = tagCounts(recipes);
-const featured = tags.filter(([, n]) => n >= 2);
+// The most used tags; the rest are one tap away on All tags.
+const featured = tags.filter(([, n]) => n >= 2).slice(0, 8);
 ---
 
 <Base description="Recipes we cook at home.">
-  <div class="home-head">
+  <div class="page-head home-head">
     <h1 class="page-title">What are we cooking?</h1>
-    <form class="search" role="search" action="/" onsubmit="return false">
-      <label for="q" class="visually-hidden">Search recipes</label>
-      <input id="q" type="search" name="q" placeholder="Search recipes or ingredients" autocomplete="off" enterkeyhint="search" />
-    </form>
-    <nav class="filters" aria-label="Filter by tag">
-      <a href="/" class="chip" data-tag="" aria-current="true">All</a>
-      {featured.map(([t]) => <a href={tagUrl(t)} class="chip" data-tag={t}>{tagLabel(t)}</a>)}
-      <a href="/tags/" class="chip chip-more">All tags</a>
-    </nav>
-    <div class="list-bar">
-      <p class="count" aria-live="polite"><span id="count">{recipes.length}</span> recipes</p>
-      <label class="sort">
-        <span>Sort</span>
-        <select id="sort">
-          <option value="az">A to Z</option>
-          <option value="new">Newest</option>
-        </select>
-      </label>
+    <div class="finder">
+      <form class="search" role="search" action="/" onsubmit="return false">
+        <label for="q" class="visually-hidden">Search recipes</label>
+        <input id="q" type="search" name="q" placeholder={`Search ${recipes.length} recipes or ingredients`} autocomplete="off" enterkeyhint="search" />
+      </form>
+      <nav class="filters" aria-label="Filter by tag">
+        <a href="/" class="chip" data-tag="" aria-current="true">All</a>
+        {
+          featured.map(([t]) => (
+            <a href={tagUrl(t)} class:list={['chip', tagSwatch(t) && `swatch-${tagSwatch(t)}`]} data-tag={t}>
+              {tagLabel(t)}
+            </a>
+          ))
+        }
+        <a href="/tags/" class="chip chip-more">All tags</a>
+      </nav>
     </div>
+  </div>
+  <div class="list-bar">
+    <p class="count" aria-live="polite"><span id="count">{recipes.length}</span> recipes</p>
+    <label class="sort">
+      <span>Sort</span>
+      <select id="sort">
+        <option value="az">A to Z</option>
+        <option value="new">Newest</option>
+      </select>
+    </label>
   </div>
   <ul class="cards" id="cards">
     {recipes.map((r) => <RecipeCard recipe={r} />)}

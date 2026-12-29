@@ -38,3 +38,39 @@ export function excerpt(r: Recipe): string {
 }
 
 export const servingsLabel = (s?: string) => (s ? (/^\d+$/.test(s) ? `Serves ${s}` : s) : undefined);
+
+/**
+ * Each recipe gets a poster colour from its main ingredient or kind, so the
+ * same recipe is the same colour everywhere. The first tag in this list wins.
+ */
+const SWATCH_BY_TAG: [string, string][] = [
+  ['lamb', 'leaf'],
+  ['pork', 'pink'],
+  ['beef', 'tomato'],
+  ['chicken', 'ocean'],
+  ['fish', 'ocean'],
+  ['pizza', 'black'],
+  ['bread', 'mustard'],
+  ['pasta', 'orange'],
+  ['breakfast', 'orange'],
+  ['sandwich', 'mustard'],
+  ['salad', 'mint'],
+  ['sauce', 'mint'],
+  ['side', 'mint'],
+];
+const SWATCHES = ['tomato', 'mustard', 'pink', 'ocean', 'leaf', 'orange', 'mint', 'black'];
+
+export function swatch(r: Recipe): string {
+  const tags = visibleTags(r);
+  const hit = SWATCH_BY_TAG.find(([t]) => tags.includes(t));
+  if (hit) return hit[1];
+  let h = 0;
+  for (const ch of r.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return SWATCHES[h % SWATCHES.length];
+}
+
+/** Colour for a tag chip, where the tag picks a recipe colour. */
+export const tagSwatch = (t: string) => SWATCH_BY_TAG.find(([tag]) => tag === t)?.[1];
+
+/** The number of servings when it's a plain number, so amounts can scale. */
+export const servingsBase = (s?: string) => (s && /^\d+$/.test(s) && Number(s) > 0 ? Number(s) : undefined);

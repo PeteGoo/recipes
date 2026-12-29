@@ -6,7 +6,9 @@ const tags = tagCounts(await getRecipes()).sort((a, b) => a[0].localeCompare(b[0
 ---
 
 <Base title="All tags">
-  <h1 class="page-title">All tags</h1>
+  <div class="page-head">
+    <h1 class="page-title">All tags</h1>
+  </div>
   <ul class="tag-index">
     {
       tags.map(([t, n]) => (
